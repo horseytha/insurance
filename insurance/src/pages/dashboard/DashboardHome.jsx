@@ -8,12 +8,18 @@ import {
     MoreHorizontal
 } from 'lucide-react';
 import Card from '../../components/Card';
+import { useAuth } from '../../context/AuthContext';
 import { mockUser, userPolicies } from '../../data/mockData';
 
 const DashboardHome = () => {
+    const { user } = useAuth();
+    
     // Generate greetings based on time
     const hour = new Date().getHours();
     const greetings = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
+    
+    // Get user's first name from username or email
+    const firstName = (user?.username || user?.email || 'User').split(/[._@]/)[0];
 
     const stats = [
         {
@@ -51,7 +57,7 @@ const DashboardHome = () => {
             {/* Welcome Section */}
             <div className="flex justify-between items-end">
                 <div>
-                    <h1 className="text-3xl font-bold text-navy-900">{greetings}, {mockUser.name.split(' ')[0]}!</h1>
+                    <h1 className="text-3xl font-bold text-navy-900">{greetings}, {firstName}!</h1>
                     <p className="text-gray-500 mt-2">Here's what's happening with your insurance portfolio today.</p>
                 </div>
                 <button className="bg-navy-50 text-navy-700 px-4 py-2 rounded-lg font-medium hover:bg-navy-100 transition-colors hidden sm:block">

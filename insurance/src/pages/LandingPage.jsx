@@ -35,13 +35,13 @@ const LandingPage = () => {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Link to="/login">
                             <Button variant="primary" className="px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center group">
-                                Try Demo For Free
+                                Sign In
                                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </Button>
                         </Link>
-                        <Link to="/how-it-works">
-                            <Button variant="ghost" className="px-8 py-4 text-lg text-gray-600 hover:text-navy-900">
-                                See How It Works
+                        <Link to="/register">
+                            <Button variant="ghost" className="px-8 py-4 text-lg text-gray-600 hover:text-navy-900 border-2 border-gray-300 hover:border-navy-900">
+                                Create Account
                             </Button>
                         </Link>
                     </div>

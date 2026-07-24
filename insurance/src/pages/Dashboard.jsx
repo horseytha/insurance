@@ -1,5 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import DashboardHome from './dashboard/DashboardHome';
 import CompareInsurance from './dashboard/CompareInsurance';
@@ -7,13 +8,12 @@ import MyPolicies from './dashboard/MyPolicies';
 import BudgetProfile from './dashboard/BudgetProfile';
 import ClaimsTracker from './dashboard/ClaimsTracker';
 import Settings from './dashboard/Settings';
-import { mockUser } from '../data/mockData';
 import { Bell, Search } from 'lucide-react';
 
 const Dashboard = () => {
     const location = useLocation();
+    const { user } = useAuth();
 
-    // Get current page title based on path
     const getPageTitle = () => {
         const path = location.pathname;
         if (path === '/dashboard' || path === '/dashboard/') return 'Overview';
@@ -25,12 +25,14 @@ const Dashboard = () => {
         return 'Dashboard';
     };
 
+    const displayName = user?.username || user?.email || 'User';
+
     return (
+        <>
         <div className="flex bg-gray-50 min-h-screen font-sans">
             <Sidebar />
 
             <div className="flex-1 ml-64">
-                {/* Top Header */}
                 <header className="bg-white shadow-sm h-20 flex items-center justify-between px-8 sticky top-0 z-30">
                     <h2 className="text-2xl font-bold text-navy-900">{getPageTitle()}</h2>
 
@@ -51,19 +53,16 @@ const Dashboard = () => {
 
                         <div className="flex items-center space-x-3 pl-6 border-l border-gray-200">
                             <div className="text-right hidden sm:block">
-                                <p className="text-sm font-semibold text-navy-900">{mockUser.name}</p>
-                                <p className="text-xs text-gray-500">Premium Member</p>
+                                <p className="text-sm font-semibold text-navy-900">{displayName}</p>
+                                <p className="text-xs text-gray-500">{user?.email || 'Member'}</p>
                             </div>
-                            <img
-                                src={mockUser.avatar}
-                                alt="Profile"
-                                className="w-10 h-10 rounded-full border-2 border-white shadow-md object-cover hover:scale-110 transition-transform duration-300"
-                            />
+                            <div className="w-10 h-10 rounded-full border-2 border-white shadow-md bg-gradient-to-br from-navy-500 to-navy-700 flex items-center justify-center text-white font-bold">
+                                {displayName.charAt(0).toUpperCase()}
+                            </div>
                         </div>
                     </div>
                 </header>
 
-                {/* Main Content Area */}
                 <main className="p-8 animate-fade-in-up">
                     <Routes>
                         <Route path="/" element={<DashboardHome />} />
@@ -77,6 +76,7 @@ const Dashboard = () => {
                 </main>
             </div>
         </div>
+        </>
     );
 };
 

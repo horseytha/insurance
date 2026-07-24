@@ -3,10 +3,21 @@ import { User, Mail, Phone, MapPin, Bell, Shield, LogOut } from 'lucide-react';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
 import Input from '../../components/Input';
-import { mockUser } from '../../data/mockData';
-import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Settings = () => {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/');
+    };
+
+    const displayName = user?.username || user?.email || 'User';
+    const userInitial = displayName.charAt(0).toUpperCase();
+
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-fade-in-up">
 
@@ -15,29 +26,28 @@ const Settings = () => {
                 <div className="md:col-span-1 space-y-6">
                     <Card className="text-center p-6">
                         <div className="relative inline-block mb-4">
-                            <img
-                                src={mockUser.avatar}
-                                alt="Profile"
-                                className="w-24 h-24 rounded-full border-4 border-white shadow-lg mx-auto object-cover"
-                            />
+                            <div className="w-24 h-24 rounded-full border-4 border-white shadow-lg mx-auto bg-gradient-to-br from-navy-500 to-navy-700 flex items-center justify-center text-white font-bold text-3xl">
+                                {userInitial}
+                            </div>
                             <button className="absolute bottom-0 right-0 bg-navy-900 text-white p-2 rounded-full shadow-md hover:bg-navy-800 transition-colors">
                                 <User size={14} />
                             </button>
                         </div>
-                        <h3 className="text-xl font-bold text-navy-900">{mockUser.name}</h3>
-                        <p className="text-sm text-gray-500 mb-4">Premium Member</p>
+                        <h3 className="text-xl font-bold text-navy-900">{displayName}</h3>
+                        <p className="text-sm text-gray-500 mb-4">Member</p>
 
                         <div className="flex justify-center space-x-2 mb-6">
-                            <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Verified</span>
-                            <span className="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full font-medium">Tier 2</span>
+                            <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Active</span>
                         </div>
 
-                        <Link to="/">
-                            <Button variant="outline" className="w-full border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 flex items-center justify-center">
-                                <LogOut size={16} className="mr-2" />
-                                Sign Out
-                            </Button>
-                        </Link>
+                        <Button 
+                            onClick={handleLogout}
+                            variant="outline" 
+                            className="w-full border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 flex items-center justify-center"
+                        >
+                            <LogOut size={16} className="mr-2" />
+                            Sign Out
+                        </Button>
                     </Card>
 
                     <div className="bg-white rounded-xl shadow-soft p-2">
@@ -63,20 +73,20 @@ const Settings = () => {
 
                         <div className="space-y-4">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <Input label="Full Name" value={mockUser.name} icon={User} readOnly />
-                                <Input label="Email Address" value={mockUser.email} icon={Mail} readOnly />
+                                <Input label="Username" value={user?.username || 'N/A'} icon={User} readOnly />
+                                <Input label="Email Address" value={user?.email || 'N/A'} icon={Mail} readOnly />
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <Input label="Phone Number" value={mockUser.phone} icon={Phone} readOnly />
-                                <Input label="Location" value="Bengaluru, India" icon={MapPin} readOnly />
+                                <Input label="Phone Number" value={user?.phone_number || 'N/A'} icon={Phone} readOnly />
+                                <Input label="City" value={user?.city || 'N/A'} icon={MapPin} readOnly />
                             </div>
 
                             <div className="pt-4">
                                 <label className="block text-sm font-medium text-gray-700 mb-2">Address</label>
                                 <textarea
                                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-500 focus:border-transparent transition-all duration-300 resize-none h-24 text-gray-600"
-                                    value={mockUser.address}
+                                    value={user?.address || 'N/A'}
                                     readOnly
                                 ></textarea>
                             </div>
